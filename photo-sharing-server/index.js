@@ -16,6 +16,7 @@ app.get("/", (request, response) => {
   response.send({ message: "Hello from photo-sharing app API!" });
 });
 
-app.listen(8081, () => {
-  console.log("server listening on port 8081");
+const PORT = process.env.PORT || 8081;
+app.listen(PORT, () => {
+  console.log("server listening on port " + PORT);
 });
