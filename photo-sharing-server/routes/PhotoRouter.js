@@ -1,9 +1,22 @@
 const express = require("express");
+const multer = require("multer");
 const Photo = require("../db/photoModel");
 const User = require("../db/userModel");
+const { requireAuth } = require("../middleware/auth");
 const router = express.Router();
 
-router.get("/userCounts", async (request, response) => {
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "images");
+  },
+  filename: function (req, file, cb) {
+    cb(null, Date.now() + "-" + file.originalname);
+  },
+});
+
+const upload = multer({ storage: storage });
+
+router.get("/userCounts", requireAuth, async (request, response) => {
   try {
     const photos = await Photo.find({});
     const counts = {};
@@ -30,7 +43,7 @@ router.get("/userCounts", async (request, response) => {
   }
 });
 
-router.get("/commentsOfUser/:id", async (request, response) => {
+router.get("/commentsOfUser/:id", requireAuth, async (request, response) => {
   const id = request.params.id;
   try {
     const user = await User.findById(id);
@@ -62,7 +75,7 @@ router.get("/commentsOfUser/:id", async (request, response) => {
   }
 });
 
-router.get("/photosOfUser/:id", async (request, response) => {
+router.get("/photosOfUser/:id", requireAuth, async (request, response) => {
   const id = request.params.id;
   try {
     const user = await User.findById(id);
@@ -102,5 +115,54 @@ router.get("/photosOfUser/:id", async (request, response) => {
     response.status(400).send("Invalid user id");
   }
 });
+
+router.post("/commentsOfPhoto/:photo_id", requireAuth, async (request, response) => {
+  const { comment } = request.body;
+  if (!comment || !comment.trim()) {
+    return response.status(400).send("Comment cannot be empty");
+  }
+
+  try {
+    const photo = await Photo.findById(request.params.photo_id);
+    if (!photo) {
+      return response.status(400).send("Photo not found");
+    }
+
+    photo.comments.push({
+      comment: comment.trim(),
+      date_time: new Date(),
+      user_id: request.user._id,
+    });
+
+    await photo.save();
+    response.json(photo);
+  } catch (err) {
+    response.status(400).send("Invalid photo id");
+  }
+});
+
+router.post(
+  "/photos/new",
+  requireAuth,
+  upload.single("uploadedphoto"),
+  async (request, response) => {
+    if (!request.file) {
+      return response.status(400).send("No file uploaded");
+    }
+
+    try {
+      const newPhoto = await Photo.create({
+        file_name: request.file.filename,
+        date_time: new Date(),
+        user_id: request.user._id,
+        comments: [],
+      });
+
+      response.json(newPhoto);
+    } catch (err) {
+      response.status(500).send(err.message);
+    }
+  }
+);
 
 module.exports = router;

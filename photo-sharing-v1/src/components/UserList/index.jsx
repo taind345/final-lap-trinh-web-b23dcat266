@@ -11,11 +11,17 @@ import { Link } from "react-router-dom";
 import "./styles.css";
 import fetchModel from "../../lib/fetchModelData";
 
-function UserList() {
+function UserList({ currentUser, refreshKey }) {
   const [users, setUsers] = useState([]);
   const [counts, setCounts] = useState({});
 
   useEffect(() => {
+    if (!currentUser) {
+      setUsers([]);
+      setCounts({});
+      return;
+    }
+
     fetchModel("/api/user/list")
       .then((data) => setUsers(data))
       .catch((err) => console.error(err));
@@ -23,7 +29,11 @@ function UserList() {
     fetchModel("/api/photo/userCounts")
       .then((data) => setCounts(data))
       .catch((err) => console.error(err));
-  }, []);
+  }, [currentUser, refreshKey]);
+
+  if (!currentUser) {
+    return <Typography variant="body1">Please login to view users.</Typography>;
+  }
 
   return (
     <div>

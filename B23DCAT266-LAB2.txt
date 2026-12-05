@@ -1,0 +1,16 @@
+Em chào thầy ạ,Em xin phép nộp bài thực hành Lab 2 (Appserver and Database) ạ.
+
+Thông tin sinh viên:
+    - Họ và tên: Nguyễn Đức Tài
+    - Mã sinh viên: B23DCAT266
+
+ Các đường dẫn bài làm:
+    - Link Frontend (Web): https://photo-sharing-v1.onrender.com
+    - Link Backend (API): https://photo-sharing-server-n2hf.onrender.com
+    - Link GitHub: https://github.com/taind345/thuc-hanh-ltw-bai2-b23dcat266
+
+(Lưu ý nhỏ: Backend em deploy trên gói Free của Render nên nếu lúc thầy mở lần
+đầu bị chậm, thầy vui lòng đợi khoảng 30–50 giây để server khởi động lại rồi tải
+lại trang giúp em ạ.)
+
+Em cảm ơn thầy ạ!

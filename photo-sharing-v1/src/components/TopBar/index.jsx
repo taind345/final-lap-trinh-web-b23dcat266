@@ -1,15 +1,22 @@
-import React, { useEffect, useState } from "react";
-import { AppBar, Toolbar, Typography } from "@mui/material";
-import { useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { AppBar, Button, Toolbar, Typography } from "@mui/material";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import "./styles.css";
-import fetchModel from "../../lib/fetchModelData";
+import fetchModel, { BASE_URL } from "../../lib/fetchModelData";
 
-function TopBar() {
+function TopBar({ currentUser, onLogout, onPhotoUploaded }) {
   const location = useLocation();
-  const [title, setTitle] = useState("User List");
+  const navigate = useNavigate();
+  const fileInputRef = useRef(null);
+  const [title, setTitle] = useState("");
 
   useEffect(() => {
+    if (!currentUser) {
+      setTitle("");
+      return;
+    }
+
     const parts = location.pathname.split("/");
     const section = parts[1];
     const userId = parts[2];
@@ -26,11 +33,56 @@ function TopBar() {
             setTitle(name);
           }
         })
-        .catch(() => setTitle("Photo Sharing"));
+        .catch(() => setTitle(""));
     } else {
-      setTitle("User List");
+      setTitle("");
     }
-  }, [location.pathname]);
+  }, [location.pathname, currentUser]);
+
+  async function handleLogout() {
+    const token = localStorage.getItem("token");
+    try {
+      await fetch(`${BASE_URL}/api/admin/logout`, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+      });
+    } catch (err) {
+      console.error(err);
+    }
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    onLogout();
+    navigate("/login-register");
+  }
+
+  async function handleUploadChange(e) {
+    const file = e.target.files[0];
+    if (!file) {
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("uploadedphoto", file);
+
+    try {
+      const token = localStorage.getItem("token");
+      const response = await fetch(`${BASE_URL}/api/photo/photos/new`, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token },
+        body: formData,
+      });
+
+      e.target.value = "";
+      if (response.ok) {
+        onPhotoUploaded();
+        navigate(`/photos/${currentUser._id}`);
+      } else {
+        alert("Failed to upload photo");
+      }
+    } catch (err) {
+      alert("Error uploading photo");
+    }
+  }
 
   return (
     <AppBar className="topbar-appBar" position="absolute">
@@ -38,9 +90,46 @@ function TopBar() {
         <Typography variant="h6" color="inherit">
           Nguyễn Đức Tài
         </Typography>
-        <Typography variant="h6" color="inherit">
-          {title}
-        </Typography>
+
+        {!currentUser ? (
+          <Typography variant="h6" color="inherit">
+            Please Login
+          </Typography>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <Typography variant="body1" color="inherit">
+              Hi {currentUser.first_name}
+            </Typography>
+            {title && (
+              <Typography variant="h6" color="inherit">
+                {title}
+              </Typography>
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileInputRef}
+              style={{ display: "none" }}
+              onChange={handleUploadChange}
+            />
+            <Button
+              color="inherit"
+              variant="outlined"
+              size="small"
+              onClick={() => fileInputRef.current.click()}
+            >
+              Add Photo
+            </Button>
+            <Button
+              color="inherit"
+              variant="outlined"
+              size="small"
+              onClick={handleLogout}
+            >
+              Logout
+            </Button>
+          </div>
+        )}
       </Toolbar>
     </AppBar>
   );

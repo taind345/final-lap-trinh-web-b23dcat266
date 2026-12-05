@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Divider, Typography } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 
-import fetchModel from "../../lib/fetchModelData";
+import fetchModel, { BASE_URL } from "../../lib/fetchModelData";
 
 function UserComments() {
   const { userId } = useParams();
@@ -35,7 +35,7 @@ function UserComments() {
               }}
             >
               <img
-                src={require(`../../images/${c.photo_file_name}`)}
+                src={`${BASE_URL}/images/${c.photo_file_name}`}
                 alt={c.photo_file_name}
                 style={{ width: "80px", height: "80px", objectFit: "cover" }}
               />

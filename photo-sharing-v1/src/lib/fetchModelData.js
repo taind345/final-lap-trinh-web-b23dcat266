@@ -1,4 +1,4 @@
-const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8081";
+export const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8081";
 
 /**
  * fetchModel - Fetch a model from the web server.
@@ -7,7 +7,13 @@ const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8081";
  *
  */
 async function fetchModel(url) {
-  const response = await fetch(BASE_URL + url);
+  const token = localStorage.getItem("token");
+  const headers = {};
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(BASE_URL + url, { headers });
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}`);
   }
