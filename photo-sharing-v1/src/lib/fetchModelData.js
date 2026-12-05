@@ -1,4 +1,4 @@
-export const BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8081";
+export const BASE_URL = process.env.REACT_APP_API_URL || "https://final-lap-trinh-web-b23dcat266.onrender.com";
 
 /**
  * fetchModel - Fetch a model from the web server.
