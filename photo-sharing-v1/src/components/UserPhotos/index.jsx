@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Divider, TextField, Typography } from "@mui/material";
+import { Divider, Typography } from "@mui/material";
 import { Link, useLocation, useParams } from "react-router-dom";
 
 import "./styles.css";
@@ -100,21 +100,17 @@ function UserPhotos({ refreshKey, onDataChange }) {
           )}
 
           <div style={{ display: "flex", gap: "8px", marginTop: "10px", alignItems: "center" }}>
-            <TextField
-              size="small"
+            <input
+              type="text"
               placeholder="Write a comment..."
               value={commentInputs[photo._id] || ""}
               onChange={(e) =>
                 setCommentInputs({ ...commentInputs, [photo._id]: e.target.value })
               }
             />
-            <Button
-              variant="contained"
-              size="small"
-              onClick={() => handleAddComment(photo._id)}
-            >
+            <button onClick={() => handleAddComment(photo._id)}>
               Add Comment
-            </Button>
+            </button>
           </div>
           {commentErrors[photo._id] && (
             <Typography color="error" variant="body2" style={{ marginTop: "4px" }}>

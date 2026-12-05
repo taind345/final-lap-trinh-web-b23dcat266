@@ -44,12 +44,12 @@ const App = () => {
             />
           </Grid>
           <div className="main-topbar-buffer" />
-          <Grid item sm={3}>
+          <Grid item xs={3}>
             <Paper className="main-grid-item">
               <UserList currentUser={currentUser} refreshKey={refreshKey} />
             </Paper>
           </Grid>
-          <Grid item sm={9}>
+          <Grid item xs={9}>
             <Paper className="main-grid-item">
               <Routes>
                 {!currentUser ? (

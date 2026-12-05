@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { Button, Divider, TextField, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 
 import { BASE_URL } from "../../lib/fetchModelData";
@@ -105,118 +104,103 @@ function LoginRegister({ onLogin }) {
 
   return (
     <div style={{ height: "100%", overflowY: "auto" }}>
-      <Typography variant="h6">Login</Typography>
-      <form onSubmit={handleLogin} style={{ maxWidth: "350px", marginBottom: "20px" }}>
-        <TextField
-          label="Login Name"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={loginName}
-          onChange={(e) => setLoginName(e.target.value)}
-        />
-        <TextField
-          label="Password"
-          type="password"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={loginPassword}
-          onChange={(e) => setLoginPassword(e.target.value)}
-        />
-        {loginError && (
-          <Typography color="error" variant="body2" style={{ marginTop: "4px" }}>
-            {loginError}
-          </Typography>
-        )}
-        <Button type="submit" variant="contained" style={{ marginTop: "8px" }}>
+      <h3>Login</h3>
+      <form onSubmit={handleLogin}>
+        <div>
+          <label>Login Name: </label>
+          <input
+            type="text"
+            value={loginName}
+            onChange={(e) => setLoginName(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Password: </label>
+          <input
+            type="password"
+            value={loginPassword}
+            onChange={(e) => setLoginPassword(e.target.value)}
+          />
+        </div>
+        {loginError && <p style={{ color: "red" }}>{loginError}</p>}
+        <button type="submit" style={{ marginTop: "8px" }}>
           Login
-        </Button>
+        </button>
       </form>
 
-      <Divider style={{ marginBottom: "16px" }} />
+      <hr style={{ margin: "16px 0" }} />
 
-      <Typography variant="h6">Register</Typography>
-      <form onSubmit={handleRegister} style={{ maxWidth: "350px" }}>
-        <TextField
-          label="Login Name"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={regLoginName}
-          onChange={(e) => setRegLoginName(e.target.value)}
-        />
-        <TextField
-          label="Password"
-          type="password"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={regPassword}
-          onChange={(e) => setRegPassword(e.target.value)}
-        />
-        <TextField
-          label="Confirm Password"
-          type="password"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={regConfirmPassword}
-          onChange={(e) => setRegConfirmPassword(e.target.value)}
-        />
-        <TextField
-          label="First Name"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-        />
-        <TextField
-          label="Last Name"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={lastName}
-          onChange={(e) => setLastName(e.target.value)}
-        />
-        <TextField
-          label="Location"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-        />
-        <TextField
-          label="Occupation"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={occupation}
-          onChange={(e) => setOccupation(e.target.value)}
-        />
-        <TextField
-          label="Description"
-          size="small"
-          margin="dense"
-          fullWidth
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        {regError && (
-          <Typography color="error" variant="body2" style={{ marginTop: "4px" }}>
-            {regError}
-          </Typography>
-        )}
-        {regMessage && (
-          <Typography variant="body2" style={{ color: "green", marginTop: "4px" }}>
-            {regMessage}
-          </Typography>
-        )}
-        <Button type="submit" variant="contained" style={{ marginTop: "8px" }}>
+      <h3>Register</h3>
+      <form onSubmit={handleRegister}>
+        <div>
+          <label>Login Name: </label>
+          <input
+            type="text"
+            value={regLoginName}
+            onChange={(e) => setRegLoginName(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Password: </label>
+          <input
+            type="password"
+            value={regPassword}
+            onChange={(e) => setRegPassword(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Confirm Password: </label>
+          <input
+            type="password"
+            value={regConfirmPassword}
+            onChange={(e) => setRegConfirmPassword(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>First Name: </label>
+          <input
+            type="text"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Last Name: </label>
+          <input
+            type="text"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Location: </label>
+          <input
+            type="text"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Occupation: </label>
+          <input
+            type="text"
+            value={occupation}
+            onChange={(e) => setOccupation(e.target.value)}
+          />
+        </div>
+        <div style={{ marginTop: "6px" }}>
+          <label>Description: </label>
+          <input
+            type="text"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+        {regError && <p style={{ color: "red" }}>{regError}</p>}
+        {regMessage && <p style={{ color: "green" }}>{regMessage}</p>}
+        <button type="submit" style={{ marginTop: "8px" }}>
           Register Me
-        </Button>
+        </button>
       </form>
     </div>
   );
