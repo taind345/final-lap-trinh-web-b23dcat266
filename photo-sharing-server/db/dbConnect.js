@@ -2,6 +2,11 @@ const mongoose = require("mongoose");
 require("dotenv").config();
 
 async function dbConnect() {
+  if (!process.env.DB_URL) {
+    console.log("DB_URL is not set, skipping MongoDB connection.");
+    return;
+  }
+
   mongoose
     .connect(process.env.DB_URL)
     .then(() => {
